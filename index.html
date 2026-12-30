@@ -90,7 +90,7 @@ function scene(msg){
 }
 function shareText(r){
   const gift=r.gift?"\n授かりものは"+r.gift.horse+"「"+r.gift.phrase+"」":"";
-  return "ずご神社で御神籤を引いたら「"+r.name+"」でした\n"+r.hitokoto+"\nラッキー馬番"+r.num+"／ラッキーカラー"+r.color+gift+"\n"+location.origin+location.pathname+"\n\n@zugo25\n\n#ずごみくじ";
+  return "ずご神社で御神籤を引いたら「"+r.name+"」でした\n"+r.hitokoto+"\nラッキー馬番"+r.num+"／ラッキーカラー"+r.color+gift+"\n\n@zugo25\n\n#ずごみくじ";
 }
 function render(){
   document.getElementById("count").textContent=state.count?state.count+"回引いた":"";
