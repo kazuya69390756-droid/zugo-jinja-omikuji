@@ -53,7 +53,7 @@ h1{font-size:34px;margin:8px 0 0;letter-spacing:.32em;text-indent:.32em;font-wei
 .lucky span{border:1px solid #c9b98a;border-radius:999px;padding:7px 14px;font-size:14px;background:#fffaf0}
 button{margin-top:20px;background:#a63a2e;color:#fff8ec;border:1px solid #c9a86a;border-radius:999px;padding:13px 34px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.12em;position:relative}
 button:disabled{opacity:.55;cursor:default}
-.share{display:inline-block;margin-top:16px;background:#000;color:#fff;border:1px solid #555;border-radius:999px;padding:11px 28px;font-size:15px;font-weight:700;text-decoration:none;letter-spacing:.08em}
+.share{display:inline-block;margin-top:16px;background:#000;color:#fff;border:1px solid #555;border-radius:999px;padding:11px 28px;font-size:15px;font-weight:700;text-decoration:none;letter-spacing:.08em;font-family:inherit;cursor:pointer}
 .gift{margin-top:20px;border-top:1px solid #e2d5b5;padding-top:16px}
 .gift .glabel{font-size:13px;letter-spacing:.35em;text-indent:.35em;opacity:.7}
 .gift img{width:100%;max-width:380px;border-radius:8px;margin-top:12px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
@@ -92,16 +92,32 @@ function shareText(r){
   const gift=r.gift?"\n授かりものは"+r.gift.horse+"「"+r.gift.phrase+"」":"";
   return "ずご神社で御神籤を引いたら「"+r.name+"」でした\n"+r.hitokoto+"\nラッキー馬番"+r.num+"／ラッキーカラー"+r.color+gift+"\n\n@zugo25\n\n#ずごみくじ";
 }
+let giftFile=null;
+function prepGiftFile(r){
+  giftFile=null;
+  if(!r.gift)return;
+  fetch(r.gift.file).then(res=>res.blob()).then(b=>{giftFile=new File([b],r.gift.horse+"_"+r.gift.phrase+".jpg",{type:"image/jpeg"});}).catch(()=>{});
+}
+function shareResult(){
+  const r=state.result;if(!r)return;
+  const text=shareText(r);
+  if(giftFile&&navigator.canShare&&navigator.canShare({files:[giftFile]})){
+    navigator.share({text:text,files:[giftFile]}).catch(()=>{});
+  }else{
+    window.open("https://x.com/intent/post?text="+encodeURIComponent(text),"_blank","noopener");
+  }
+}
 function render(){
   document.getElementById("count").textContent=state.count?state.count+"回引いた":"";
   if(drawing)return;
   if(!state.result){body.innerHTML=scene("心を静めて、御神籤を引く。");btn.textContent="参拝しておみくじを引く";return;}
   const r=state.result;
+  prepGiftFile(r);
   body.innerHTML='<div class="paper"><div class="pname">ずご神社 御神籤</div><div class="rank">'+r.name+'</div><div class="hitokoto">'+r.hitokoto+'</div><div><span class="seal">瑞悟</span></div>'+
   '<div class="items"><div><b>競馬運</b>'+r.keiba+'</div><div><b>金運</b>'+r.kane+'</div><div><b>仕事運</b>'+r.shigoto+'</div><div><b>恋愛運</b>'+r.renai+'</div><div><b>健康運</b>'+r.kenko+'</div></div>'+
   '<div class="lucky"><span>ラッキー馬番 '+r.num+'</span><span>ラッキーカラー '+r.color+'</span></div>'+
   (r.gift?'<div class="gift"><div class="glabel">授かりもの</div><img src="'+r.gift.file+'" alt="'+r.gift.horse+' '+r.gift.phrase+'"><div class="gcap">'+r.gift.horse+'「'+r.gift.phrase+'」</div><div class="grace">'+r.gift.race+' 書toパドック</div><a class="dl" href="'+r.gift.file+'" download>書を保存する</a></div>':'')+
-  '<a class="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text='+encodeURIComponent(shareText(r))+'">Xでポストする</a></div>';
+  '<button class="share" type="button" onclick="shareResult()">書と一緒にXでポストする</button></div>';
   btn.textContent="もう一度引く";
 }
 btn.addEventListener("click",()=>{
