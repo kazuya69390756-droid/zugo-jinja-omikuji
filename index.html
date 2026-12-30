@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ずご神社 御神籤</title>
+<meta name="description" content="ずご神社でおみくじを引く。神ずごから大ズコまで7ランク、競馬運つき。">
+<meta property="og:title" content="ずご神社 御神籤">
+<meta property="og:description" content="神ずごから大ズコまで7ランク。競馬運つきのおみくじ。">
+<meta property="og:type" content="website">
+<style>
+body{margin:0;background:#0d1420;padding:18px 12px 36px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+footer{max-width:520px;margin:18px auto 0;text-align:center;color:#8b96ab;font-size:12px;letter-spacing:.15em;line-height:1.9}
+footer a{color:#c9a86a;text-decoration:none}
+</style>
+</head>
+<body>
+<style>
+*{box-sizing:border-box}
+.shrine{max-width:520px;margin:0 auto;background:linear-gradient(180deg,#0d1420,#1a2436 55%,#232f45);color:#f3ead8;border:1px solid #3a465e;border-radius:18px;padding:26px 20px 24px;text-align:center;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;overflow:hidden;position:relative}
+.shrine:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 12%,rgba(255,214,140,.20),transparent 42%);pointer-events:none}
+.torii{position:relative;width:210px;height:92px;margin:2px auto 4px}
+.torii .top{position:absolute;left:0;right:0;top:0;height:13px;background:#a63a2e;border-radius:8px 8px 3px 3px;box-shadow:0 3px 0 #7e2a21}
+.torii .beam{position:absolute;left:22px;right:22px;top:34px;height:9px;background:#a63a2e}
+.torii .pillar{position:absolute;top:10px;width:13px;height:82px;background:#93402f}
+.torii .pillar.l{left:34px}.torii .pillar.r{right:34px}
+.torii .center{position:absolute;left:50%;top:13px;width:9px;height:30px;margin-left:-4px;background:#93402f}
+h1{font-size:34px;margin:8px 0 0;letter-spacing:.32em;text-indent:.32em;font-weight:700}
+.sub{font-size:12px;opacity:.72;margin-top:8px;letter-spacing:.35em;text-indent:.35em}
+.rule{width:64px;height:1px;background:#c9a86a;margin:18px auto;opacity:.8}
+.stage{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.cylinder{position:relative;width:92px;height:150px;background:linear-gradient(90deg,#6d4a26,#9a6b35 45%,#6d4a26);border-radius:10px 10px 14px 14px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),0 14px 28px rgba(0,0,0,.35)}
+.cylinder:before{content:"御神籤";position:absolute;inset:34px 0 auto;text-align:center;color:#f6efe0;font-size:22px;letter-spacing:.3em;text-indent:.3em;writing-mode:vertical-rl;margin:0 auto;width:30px}
+.cylinder .lid{position:absolute;left:-6px;right:-6px;top:-10px;height:18px;background:#54381d;border-radius:8px}
+.sticks{position:absolute;left:50%;top:-46px;width:70px;height:52px;margin-left:-35px}
+.stick{position:absolute;bottom:0;width:5px;height:52px;background:#e8d5ae;border-radius:3px;transform-origin:bottom}
+.shaking{animation:shake .16s ease-in-out infinite alternate}
+@keyframes shake{from{transform:rotate(-3.5deg) translateY(0)}to{transform:rotate(3.5deg) translateY(-5px)}}
+.rising{position:absolute;left:50%;top:-92px;width:22px;height:96px;margin-left:-11px;background:#f1e2bd;color:#5b4322;border-radius:4px 4px 2px 2px;display:none;align-items:flex-start;justify-content:center;padding-top:8px;font-size:13px;letter-spacing:.15em;writing-mode:vertical-rl;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.rising.show{display:flex;animation:rise 1s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{transform:translateY(58px);opacity:0}to{transform:none;opacity:1}}
+.msg{margin-top:24px;font-size:15px;letter-spacing:.18em;min-height:24px;color:#e9dcbf}
+.paper{background:#f6efe0;color:#222;border:1px solid #d8c9a3;border-radius:6px;padding:22px 18px;width:100%;box-shadow:0 18px 36px rgba(0,0,0,.4);animation:unfold .9s ease;transform-origin:top}
+@keyframes unfold{from{opacity:0;transform:scaleY(.55)}to{opacity:1;transform:scaleY(1)}}
+.paper .pname{font-size:13px;letter-spacing:.4em;text-indent:.4em;opacity:.65}
+.rank{font-size:52px;font-weight:900;margin:14px 0 6px;letter-spacing:.06em}
+.hitokoto{font-size:16px;line-height:1.75}
+.seal{display:inline-block;background:#b03a2e;color:#fff;padding:3px 9px;border-radius:4px;font-size:12px;letter-spacing:.25em;margin:12px 0 4px}
+.items{text-align:left;margin:14px auto 0;max-width:400px;font-size:14px;line-height:1.55}
+.items div{padding:7px 0;border-top:1px solid #e2d5b5}
+.items b{display:inline-block;min-width:92px}
+.lucky{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.lucky span{border:1px solid #c9b98a;border-radius:999px;padding:7px 14px;font-size:14px;background:#fffaf0}
+button{margin-top:20px;background:#a63a2e;color:#fff8ec;border:1px solid #c9a86a;border-radius:999px;padding:13px 34px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.12em;position:relative}
+button:disabled{opacity:.55;cursor:default}
+.share{display:inline-block;margin-top:16px;background:#000;color:#fff;border:1px solid #555;border-radius:999px;padding:11px 28px;font-size:15px;font-weight:700;text-decoration:none;letter-spacing:.08em}
+.gift{margin-top:20px;border-top:1px solid #e2d5b5;padding-top:16px}
+.gift .glabel{font-size:13px;letter-spacing:.35em;text-indent:.35em;opacity:.7}
+.gift img{width:100%;max-width:380px;border-radius:8px;margin-top:12px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.gift .gcap{margin-top:10px;font-size:15px;line-height:1.6}
+.gift .grace{font-size:12px;opacity:.65;letter-spacing:.15em}
+.dl{display:inline-block;margin-top:12px;border:1px solid #a63a2e;color:#a63a2e;border-radius:999px;padding:9px 24px;font-size:14px;font-weight:700;text-decoration:none}
+.count{font-size:12px;opacity:.65;margin-top:10px;position:relative}
+.lanterns{display:flex;justify-content:space-between;max-width:380px;margin:0 auto}
+.lantern{width:12px;height:12px;border-radius:50%;background:#ffd98c;box-shadow:0 0 18px 7px rgba(255,205,110,.35);animation:flicker 2.6s ease-in-out infinite alternate}
+@keyframes flicker{from{opacity:.65}to{opacity:1}}
+</style>
+<div class="shrine">
+  <div class="torii"><div class="top"></div><div class="beam"></div><div class="pillar l"></div><div class="pillar r"></div><div class="center"></div></div>
+  <h1>ずご神社</h1>
+  <div class="sub">御 神 籤</div>
+  <div class="rule"></div>
+  <div class="lanterns"><div class="lantern"></div><div class="lantern"></div></div>
+  <div class="stage" id="body"></div>
+  <button id="draw" type="button">参拝しておみくじを引く</button>
+  <div class="count" id="count"></div>
+</div>
+<script>
+const DATA=[{"name": "神ずご", "w": 3, "color": "#c9a227", "hitokoto": ["今年は「当てると勝つ」が両方来る。期待値の神が降りてる。", "流れが来てる。迷ったら前に出ろ、それが正解。", "やりたいことは全部やる年。後回しが一番の損。"], "keiba": ["軸がブレない。絞った1点が刺さる年。", "見送るレースも当たる。買わない判断まで冴えてる。"], "kane": ["入ってくる流れ。ただし調子に乗るとすぐ出ていく。", "使うなら経験に使え。あとで倍になって返る。"], "shigoto": ["やった分だけ返ってくる。先に手を挙げた者勝ち。", "周りが味方になる。感謝は言葉に出せ。"], "renai": ["素直が一番強い。駆け引きは不要。", "会いたい人に会える。連絡は今日のうちに。"], "kenko": ["よく寝て、よく歩け。それで十分。", "体が軽い年。新しい習慣を1つ始めろ。"]}, {"name": "大ずご", "w": 12, "color": "#c0392b", "hitokoto": ["いい流れ。欲張らなければ大きく勝てる。", "今年は積み上げが効く。焦るな、進んでる。", "チャンスは2回目に来る。1回目で諦めるな。"], "keiba": ["相手選びが冴える。人気に逆らう勇気が吉。", "合成オッズを見ろ。数字が味方する日が多い。"], "kane": ["堅実に増える。大きな買い物は一晩寝かせろ。", "臨時収入の予感。来たら半分は残せ。"], "shigoto": ["評価が上がる。目立たない仕事ほど見られてる。", "新しい話が来る。条件はしっかり読め。"], "renai": ["距離が縮まる。共通の話題が鍵。", "優しさが伝わる年。照れずに言え。"], "kenko": ["まずまず好調。食べ過ぎだけ注意。", "ストレッチを習慣に。肩と腰が喜ぶ。"]}, {"name": "中ずご", "w": 25, "color": "#e67e22", "hitokoto": ["平常運転が一番強い。淡々とやれば実る。", "大きな波はないが、沈みもしない。それが大事。", "準備の年。仕込んだ分が秋に効く。"], "keiba": ["当たるけど配当は控えめ。点数を絞れ。", "人気サイドで堅く。穴は1頭まで。"], "kane": ["出入りは普通。固定費を見直すと吉。", "小さな節約が効く。塵も積もれば馬券代。"], "shigoto": ["コツコツが評価される。近道は遠回り。", "報連相を丁寧に。それだけで差がつく。"], "renai": ["穏やかな関係が続く。たまには変化を。", "聞き役に回ると吉。話は最後まで聞け。"], "kenko": ["睡眠を削るな。回復が全ての土台。", "水分と日光。それだけで調子が変わる。"]}, {"name": "小ずご", "w": 30, "color": "#27ae60", "hitokoto": ["小さな幸運が転がってる。拾うかどうかは自分次第。", "一歩ずつでいい。止まらなければ進んでる。", "今日の小さな「できた」を数えろ。"], "keiba": ["惜しいが続く。あと1頭の選び方を見直せ。", "ワイドで拾える年。欲張ると逃げる。"], "kane": ["小銭が貯まる。ポイントも馬鹿にするな。", "買い物は比較してから。定価で即決は損。"], "shigoto": ["ミスは早めに言え。小さいうちなら笑い話。", "得意なことから片付けろ。勢いがつく。"], "renai": ["さりげない気遣いが効く。大げさは不要。", "返信は早めに。既読スルーは運を逃す。"], "kenko": ["階段を使え。小さな運動が効く。", "夜更かし注意。明日の自分に謝るな。"]}, {"name": "末ずご", "w": 15, "color": "#2471a3", "hitokoto": ["今は仕込みの時期。末に開ける運。", "すぐ結果が出なくても腐るな。芽は出てる。", "待つことも仕事。焦りが一番の敵。"], "keiba": ["前半は我慢。後半に大きな配当の気配。", "データを貯めろ。今の検証があとで効く。"], "kane": ["今は守りの時期。大きな出費は先送り。", "貯める仕組みを作れ。金額より習慣。"], "shigoto": ["下積みが効く年。誰も見てない所で差がつく。", "勉強に投資しろ。回収は少し先。"], "renai": ["焦ると空回り。ゆっくり距離を縮めろ。", "自分を磨く時期。魅力は後からついてくる。"], "kenko": ["検診を受けろ。早めが一番安い。", "無理なダイエットは禁物。続くやり方で。"]}, {"name": "ズコ", "w": 10, "color": "#7f8c8d", "hitokoto": ["ズコッと転ぶ前に、まず座れ。今日は様子見。", "うまくいかない日もある。それでも明日は来る。", "欲を出すと滑る。足元を見ろ。"], "keiba": ["軸が飛ぶ日。買うなら少額で楽しめ。", "予想を変えると来る。初志貫徹が吉。"], "kane": ["衝動買いに注意。カゴに入れて一晩置け。", "貸し借りは避けろ。お金と友情は別。"], "shigoto": ["確認不足が命取り。送信前にもう1回見ろ。", "抱え込むな。早めに相談が吉。"], "renai": ["言葉が滑る日。送る前に読み直せ。", "過去を掘り返すな。今を見ろ。"], "kenko": ["疲れが溜まってる。休むのも予定に入れろ。", "暴飲暴食注意。胃は正直。"]}, {"name": "大ズコ", "w": 5, "color": "#222222", "hitokoto": ["今日は買わない勇気が一番の馬券。ズコッと転ぶ前に座っておけ。", "転んだら笑え。それが大ズコの正しい使い方。", "何もしないのが一番うまくいく日もある。"], "keiba": ["人気も飛ぶ、穴も来ない。見てるだけが正解の日。", "買えば外れ、買わなければ来る。そういう年回り。少額で笑え。"], "kane": ["財布の紐は二重に結べ。セールに近づくな。", "うまい話は全部ズコ。聞くだけで帰れ。"], "shigoto": ["確認をもう1回。うっかりが一番高い。", "新しいことは始めず、片付けに徹しろ。"], "renai": ["余計な一言に注意。黙るが勝ち。", "勢いで送るな。明日の朝に読み直せ。"], "kenko": ["無理は禁物。早めに寝ろ、それが回復。", "体のサインを見逃すな。休む勇気を。"]}];
+const GIFTS=[{"race": "エリザベス女王杯2026", "horse": "アクアヴァーナル", "phrase": "春水麗華", "file": "works/001.jpg"}, {"race": "エリザベス女王杯2026", "horse": "エストゥペンダ", "phrase": "絶佳燦然", "file": "works/002.jpg"}, {"race": "エリザベス女王杯2026", "horse": "カムニャック", "phrase": "女王凱旋", "file": "works/003.jpg"}, {"race": "エリザベス女王杯2026", "horse": "クイーンズウォーク", "phrase": "女王闊歩", "file": "works/004.jpg"}, {"race": "エリザベス女王杯2026", "horse": "ケリフレッドアスク", "phrase": "勇姫征途", "file": "works/005.jpg"}, {"race": "エリザベス女王杯2026", "horse": "コガネノソラ", "phrase": "黄金天穹", "file": "works/006.jpg"}, {"race": "エリザベス女王杯2026", "horse": "シャドウメテオ", "phrase": "暗影流星", "file": "works/007.jpg"}, {"race": "エリザベス女王杯2026", "horse": "ジュウリョクピエロ", "phrase": "重力戯姫", "file": "works/008.jpg"}, {"race": "エリザベス女王杯2026", "horse": "ジョスラン", "phrase": "優雅戦姫", "file": "works/009.jpg"}, {"race": "エリザベス女王杯2026", "horse": "ステレンボッシュ", "phrase": "桜冠再華", "file": "works/010.jpg"}, {"race": "エリザベス女王杯2026", "horse": "セキトバイースト", "phrase": "赤兎東征", "file": "works/011.jpg"}, {"race": "エリザベス女王杯2026", "horse": "チェルヴィニア", "phrase": "雪峰女帝", "file": "works/012.jpg"}, {"race": "エリザベス女王杯2026", "horse": "ニシノティアモ", "phrase": "愛情烈華", "file": "works/013.jpg"}, {"race": "エリザベス女王杯2026", "horse": "ラフターラインズ", "phrase": "笑顔軌跡", "file": "works/014.jpg"}, {"race": "エリザベス女王杯2026", "horse": "ラヴァンダ", "phrase": "紫香麗舞", "file": "works/015.jpg"}, {"race": "エリザベス女王杯2026", "horse": "レイクラシック", "phrase": "湖畔雅奏", "file": "works/016.jpg"}, {"race": "エリザベス女王杯2026", "horse": "レーゼドラマ", "phrase": "薔薇劇場", "file": "works/017.jpg"}, {"race": "エリザベス女王杯2026", "horse": "ヴーレヴー", "phrase": "夢幻舞踏", "file": "works/018.jpg"}, {"race": "ジャパンカップ2026", "horse": "アーバンシック", "phrase": "洗練再起", "file": "works/019.jpg"}, {"race": "ジャパンカップ2026", "horse": "エキサイトバイオ", "phrase": "興奮再燃", "file": "works/020.jpg"}, {"race": "ジャパンカップ2026", "horse": "エシカルダイヤモンド", "phrase": "誠義金剛", "file": "works/021.jpg"}, {"race": "ジャパンカップ2026", "horse": "オンブズマン", "phrase": "監察覇王", "file": "works/022.jpg"}, {"race": "ジャパンカップ2026", "horse": "カランダガン", "phrase": "仏帝再征", "file": "works/023.jpg"}, {"race": "ジャパンカップ2026", "horse": "クロワデュノール", "phrase": "北天十字", "file": "works/024.jpg"}, {"race": "ジャパンカップ2026", "horse": "コスモキュランダ", "phrase": "熱雨鬼門", "file": "works/025.jpg"}, {"race": "ジャパンカップ2026", "horse": "ゴリアット", "phrase": "巨人襲来", "file": "works/026.jpg"}, {"race": "ジャパンカップ2026", "horse": "シェイクユアハート", "phrase": "心揺大器", "file": "works/027.jpg"}, {"race": "ジャパンカップ2026", "horse": "タガノデュード", "phrase": "洒脱豪胆", "file": "works/028.jpg"}, {"race": "ジャパンカップ2026", "horse": "ダノンデサイル", "phrase": "雪辱奪還", "file": "works/029.jpg"}, {"race": "ジャパンカップ2026", "horse": "テアオ", "phrase": "南星渡海", "file": "works/030.jpg"}, {"race": "ジャパンカップ2026", "horse": "ファイアンクランツ", "phrase": "祝祭戴冠", "file": "works/031.jpg"}, {"race": "ジャパンカップ2026", "horse": "ヘデントール", "phrase": "救世長征", "file": "works/032.jpg"}, {"race": "ジャパンカップ2026", "horse": "マスカレードボール", "phrase": "絢爛一閃", "file": "works/033.jpg"}, {"race": "ジャパンカップ2026", "horse": "ミニーホーク", "phrase": "歌姫絶唱", "file": "works/034.jpg"}, {"race": "ジャパンカップ2026", "horse": "メイショウタバル", "phrase": "古戦双冠", "file": "works/035.jpg"}, {"race": "ジャパンカップ2026", "horse": "ヴェルテンベルク", "phrase": "沈黙巨星", "file": "works/036.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ウィルソンテソーロ", "phrase": "有終悲願", "file": "works/037.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "カズタンジャー", "phrase": "根張砂陣", "file": "works/038.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "シルバーレシオ", "phrase": "白銀断影", "file": "works/039.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ダブルハートボンド", "phrase": "双心結后", "file": "works/040.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "テンカジョウ", "phrase": "天下女城", "file": "works/041.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ドンインザムード", "phrase": "旋律再演", "file": "works/042.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ハピ", "phrase": "神威帰還", "file": "works/043.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "バトルクライ", "phrase": "喊声裂空", "file": "works/044.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "パイロマンサー", "phrase": "焔占開途", "file": "works/045.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ペリエール", "phrase": "仏再砂駆", "file": "works/046.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ミッキーファイト", "phrase": "帝勲闘覇", "file": "works/047.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ムルソー", "phrase": "葡郷先陣", "file": "works/048.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ラムジェット", "phrase": "噴流貫走", "file": "works/049.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ルヴァレドクール", "phrase": "心札逃王", "file": "works/050.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ロードクロンヌ", "phrase": "冠路三勲", "file": "works/051.jpg"}, {"race": "チャンピオンズカップ2026", "horse": "ヴァルツァーシャル", "phrase": "円舞伸響", "file": "works/052.jpg"}, {"race": "マイルCS2026", "horse": "アドマイヤズーム", "phrase": "疾風京覇", "file": "works/053.jpg"}, {"race": "マイルCS2026", "horse": "エルデナリ", "phrase": "巴里覇血", "file": "works/054.jpg"}, {"race": "マイルCS2026", "horse": "エンブロイダリー", "phrase": "三嶺自在", "file": "works/055.jpg"}, {"race": "マイルCS2026", "horse": "ガイアフォース", "phrase": "悲願戴冠", "file": "works/056.jpg"}, {"race": "マイルCS2026", "horse": "スズハローム", "phrase": "夢追一掃", "file": "works/057.jpg"}, {"race": "マイルCS2026", "horse": "スターアニス", "phrase": "桜姫秋征", "file": "works/058.jpg"}, {"race": "マイルCS2026", "horse": "ロデオドライブ", "phrase": "華街疾駆", "file": "works/059.jpg"}, {"race": "マイルCS2026", "horse": "ワールズエンド", "phrase": "先陣不敗", "file": "works/060.jpg"}, {"race": "マイルCS2026", "horse": "シックスペンス", "phrase": "帰還覇王", "file": "works/061.jpg"}, {"race": "マイルCS2026", "horse": "ウォーターリヒト", "phrase": "刺客再臨", "file": "works/062.jpg"}, {"race": "有馬記念2026", "horse": "ダノンデサイル", "phrase": "衆望三挑", "file": "works/063.jpg"}, {"race": "有馬記念2026", "horse": "ロブチェン", "phrase": "黒山雪辱", "file": "works/064.jpg"}, {"race": "有馬記念2026", "horse": "クロワデュノール", "phrase": "白鳥星冠", "file": "works/065.jpg"}, {"race": "有馬記念2026", "horse": "メイショウタバル", "phrase": "田原先駆", "file": "works/066.jpg"}, {"race": "有馬記念2026", "horse": "レガレイラ", "phrase": "宮殿花道", "file": "works/067.jpg"}, {"race": "有馬記念2026", "horse": "ジュウリョクピエロ", "phrase": "道化女王", "file": "works/068.jpg"}, {"race": "有馬記念2026", "horse": "マスカレードボール", "phrase": "電撃夜会", "file": "works/069.jpg"}, {"race": "有馬記念2026", "horse": "アドマイヤテラ", "phrase": "大地耐走", "file": "works/070.jpg"}, {"race": "有馬記念2026", "horse": "ファミリータイム", "phrase": "家縁紡刻", "file": "works/071.jpg"}, {"race": "有馬記念2026", "horse": "エコロディノス", "phrase": "恐竜咆哮", "file": "works/072.jpg"}, {"race": "有馬記念2026", "horse": "スティンガーグラス", "phrase": "毒針長駆", "file": "works/073.jpg"}, {"race": "有馬記念2026", "horse": "バステール", "phrase": "菊惜伸途", "file": "works/074.jpg"}, {"race": "有馬記念2026", "horse": "ヴェルテンベルク", "phrase": "黒森再証", "file": "works/075.jpg"}, {"race": "有馬記念2026", "horse": "コスモキュランダ", "phrase": "宇宙奔流", "file": "works/076.jpg"}, {"race": "有馬記念2026", "horse": "ヘデントール", "phrase": "聖丘復活", "file": "works/077.jpg"}, {"race": "有馬記念2026", "horse": "ゴリアット", "phrase": "巨漢渡海", "file": "works/078.jpg"}];
+const COLORS=["金","赤","青","緑","黄","白","黒","ピンク","紫","橙"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let state={result:null,count:0};
+let drawing=false;
+const body=document.getElementById("body"),btn=document.getElementById("draw");
+function kanjiNum(n){const k=["","一","二","三","四","五","六","七","八","九"];if(n<10)return k[n];const t=Math.floor(n/10),o=n%10;return (t>1?k[t]:"")+"十"+k[o];}
+function scene(msg){
+  const sticks=[-24,-13,-4,5,14,24].map((x,i)=>'<div class="stick" style="left:'+(32+x)+'px;transform:rotate('+(x/3)+'deg)"></div>').join("");
+  return '<div class="cylinder" id="cyl"><div class="sticks">'+sticks+'</div><div class="rising" id="rising"></div><div class="lid"></div></div><div class="msg" id="msg">'+msg+'</div>';
+}
+function shareText(r){
+  const gift=r.gift?"\n授かりものは"+r.gift.horse+"「"+r.gift.phrase+"」":"";
+  return "ずご神社で御神籤を引いたら「"+r.name+"」でした\n"+r.hitokoto+"\nラッキー馬番"+r.num+"／ラッキーカラー"+r.color+gift+"\n"+location.origin+location.pathname+"\n\n@zugo25\n\n#ずごみくじ";
+}
+function render(){
+  document.getElementById("count").textContent=state.count?state.count+"回引いた":"";
+  if(drawing)return;
+  if(!state.result){body.innerHTML=scene("心を静めて、御神籤を引く。");btn.textContent="参拝しておみくじを引く";return;}
+  const r=state.result;
+  body.innerHTML='<div class="paper"><div class="pname">ずご神社 御神籤</div><div class="rank">'+r.name+'</div><div class="hitokoto">'+r.hitokoto+'</div><div><span class="seal">瑞悟</span></div>'+
+  '<div class="items"><div><b>競馬運</b>'+r.keiba+'</div><div><b>金運</b>'+r.kane+'</div><div><b>仕事運</b>'+r.shigoto+'</div><div><b>恋愛運</b>'+r.renai+'</div><div><b>健康運</b>'+r.kenko+'</div></div>'+
+  '<div class="lucky"><span>ラッキー馬番 '+r.num+'</span><span>ラッキーカラー '+r.color+'</span></div>'+
+  (r.gift?'<div class="gift"><div class="glabel">授かりもの</div><img src="'+r.gift.file+'" alt="'+r.gift.horse+' '+r.gift.phrase+'"><div class="gcap">'+r.gift.horse+'「'+r.gift.phrase+'」</div><div class="grace">'+r.gift.race+' 書toパドック</div><a class="dl" href="'+r.gift.file+'" download>書を保存する</a></div>':'')+
+  '<a class="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text='+encodeURIComponent(shareText(r))+'">Xでポストする</a></div>';
+  btn.textContent="もう一度引く";
+}
+btn.addEventListener("click",()=>{
+  if(drawing)return;
+  drawing=true;btn.disabled=true;btn.textContent="参拝中…";
+  let x=Math.random()*100,chosen=DATA[DATA.length-1];
+  for(const d of DATA){if(x<d.w){chosen=d;break;}x-=d.w;}
+  const result={name:chosen.name,hitokoto:pick(chosen.hitokoto),keiba:pick(chosen.keiba),kane:pick(chosen.kane),shigoto:pick(chosen.shigoto),renai:pick(chosen.renai),kenko:pick(chosen.kenko),num:1+Math.floor(Math.random()*18),color:pick(COLORS),gift:GIFTS.length?pick(GIFTS):null};
+  const stickNo=1+Math.floor(Math.random()*50);
+  body.innerHTML=scene("二礼、二拍手、一礼。");
+  setTimeout(()=>{document.getElementById("msg").textContent="御神籤の筒を振る…";document.getElementById("cyl").classList.add("shaking");},900);
+  setTimeout(()=>{
+    document.getElementById("cyl").classList.remove("shaking");
+    const r=document.getElementById("rising");r.textContent="第"+kanjiNum(stickNo)+"番";r.classList.add("show");
+    document.getElementById("msg").textContent="第"+kanjiNum(stickNo)+"番。引き出しを開ける…";
+  },2500);
+  setTimeout(()=>{
+    drawing=false;btn.disabled=false;
+    state={count:(state.count||0)+1,result:result};
+    render();
+  },3700);
+});
+render();
+</script>
+
+<footer>ずご神社 御神籤<br><a href="https://x.com/zugo25" target="_blank" rel="noopener">@zugo25</a></footer>
+</body>
+</html>
