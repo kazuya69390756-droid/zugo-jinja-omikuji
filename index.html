@@ -89,7 +89,7 @@ function scene(msg){
   return '<div class="cylinder" id="cyl"><div class="sticks">'+sticks+'</div><div class="rising" id="rising"></div><div class="lid"></div></div><div class="msg" id="msg">'+msg+'</div>';
 }
 function shareText(r){
-  const gift=r.gift?"\n授かりものは"+r.gift.horse+"「"+r.gift.phrase+"」":"";
+  const gift=r.gift?"\n授かりものは"+r.gift.horse+"「"+r.gift.phrase+"」（"+r.gift.race+"）":"";
   return "ずご神社で御神籤を引いたら「"+r.name+"」でした\n"+r.hitokoto+"\nラッキー馬番"+r.num+"／ラッキーカラー"+r.color+gift+"\n\n@zugo25\n\n#ずごみくじ";
 }
 let giftFile=null;
