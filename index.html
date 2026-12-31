@@ -64,6 +64,13 @@ button:disabled{opacity:.55;cursor:default}
 .lanterns{display:flex;justify-content:space-between;max-width:380px;margin:0 auto}
 .lantern{width:12px;height:12px;border-radius:50%;background:#ffd98c;box-shadow:0 0 18px 7px rgba(255,205,110,.35);animation:flicker 2.6s ease-in-out infinite alternate}
 @keyframes flicker{from{opacity:.65}to{opacity:1}}
+.campaign{position:relative;margin:16px auto 0;max-width:440px;background:linear-gradient(180deg,#7e2a21,#a63a2e);border:1px solid #c9a86a;border-radius:12px;padding:14px 16px;color:#fff8ea}
+.campaign .ct{font-size:17px;font-weight:900;letter-spacing:.08em}
+.campaign .cd{font-size:13px;line-height:1.7;margin-top:6px}
+.campaign input{width:100%;margin-top:10px;padding:11px 14px;border-radius:999px;border:1px solid #c9a86a;font-size:16px;text-align:center;font-family:inherit}
+.entries{position:relative;margin:20px auto 0;max-width:440px;text-align:left;font-size:13px;line-height:1.8;color:#e9dcbf}
+.entries .et{font-size:14px;letter-spacing:.25em;text-align:center;color:#c9a86a}
+.entries .erow{border-bottom:1px solid rgba(201,168,106,.25);padding:4px 2px}
 </style>
 <div class="shrine">
   <div class="torii"><div class="top"></div><div class="beam"></div><div class="pillar l"></div><div class="pillar r"></div><div class="center"></div></div>
@@ -71,9 +78,15 @@ button:disabled{opacity:.55;cursor:default}
   <div class="sub">御 神 籤</div>
   <div class="rule"></div>
   <div class="lanterns"><div class="lantern"></div><div class="lantern"></div></div>
+  <div class="campaign" id="campaign">
+    <div class="ct">お年玉PayPay ずごみくじ</div>
+    <div class="cd">フォロワー6,000人達成記念。フォロワー限定・1人1回。<br>XのIDを入れて引いて、結果をポストしたらエントリー完了。<br>締切 1/3 25時25分／抽選 1/4</div>
+    <input id="xid" type="text" placeholder="XのID（@はあってもなくてもOK）" autocomplete="off">
+  </div>
   <div class="stage" id="body"></div>
   <button id="draw" type="button">参拝しておみくじを引く</button>
   <div class="count" id="count"></div>
+  <div class="entries" id="entries"></div>
 </div>
 <script>
 const DATA=[{"name": "神ずご", "w": 3, "color": "#c9a227", "hitokoto": ["今年は「当てると勝つ」が両方来る。期待値の神が降りてる。", "流れが来てる。迷ったら前に出ろ、それが正解。", "やりたいことは全部やる年。後回しが一番の損。"], "keiba": ["軸がブレない。絞った1点が刺さる年。", "見送るレースも当たる。買わない判断まで冴えてる。"], "kane": ["入ってくる流れ。ただし調子に乗るとすぐ出ていく。", "使うなら経験に使え。あとで倍になって返る。"], "shigoto": ["やった分だけ返ってくる。先に手を挙げた者勝ち。", "周りが味方になる。感謝は言葉に出せ。"], "renai": ["素直が一番強い。駆け引きは不要。", "会いたい人に会える。連絡は今日のうちに。"], "kenko": ["よく寝て、よく歩け。それで十分。", "体が軽い年。新しい習慣を1つ始めろ。"]}, {"name": "大ずご", "w": 12, "color": "#c0392b", "hitokoto": ["いい流れ。欲張らなければ大きく勝てる。", "今年は積み上げが効く。焦るな、進んでる。", "チャンスは2回目に来る。1回目で諦めるな。"], "keiba": ["相手選びが冴える。人気に逆らう勇気が吉。", "合成オッズを見ろ。数字が味方する日が多い。"], "kane": ["堅実に増える。大きな買い物は一晩寝かせろ。", "臨時収入の予感。来たら半分は残せ。"], "shigoto": ["評価が上がる。目立たない仕事ほど見られてる。", "新しい話が来る。条件はしっかり読め。"], "renai": ["距離が縮まる。共通の話題が鍵。", "優しさが伝わる年。照れずに言え。"], "kenko": ["まずまず好調。食べ過ぎだけ注意。", "ストレッチを習慣に。肩と腰が喜ぶ。"]}, {"name": "中ずご", "w": 25, "color": "#e67e22", "hitokoto": ["平常運転が一番強い。淡々とやれば実る。", "大きな波はないが、沈みもしない。それが大事。", "準備の年。仕込んだ分が秋に効く。"], "keiba": ["当たるけど配当は控えめ。点数を絞れ。", "人気サイドで堅く。穴は1頭まで。"], "kane": ["出入りは普通。固定費を見直すと吉。", "小さな節約が効く。塵も積もれば馬券代。"], "shigoto": ["コツコツが評価される。近道は遠回り。", "報連相を丁寧に。それだけで差がつく。"], "renai": ["穏やかな関係が続く。たまには変化を。", "聞き役に回ると吉。話は最後まで聞け。"], "kenko": ["睡眠を削るな。回復が全ての土台。", "水分と日光。それだけで調子が変わる。"]}, {"name": "小ずご", "w": 30, "color": "#27ae60", "hitokoto": ["小さな幸運が転がってる。拾うかどうかは自分次第。", "一歩ずつでいい。止まらなければ進んでる。", "今日の小さな「できた」を数えろ。"], "keiba": ["惜しいが続く。あと1頭の選び方を見直せ。", "ワイドで拾える年。欲張ると逃げる。"], "kane": ["小銭が貯まる。ポイントも馬鹿にするな。", "買い物は比較してから。定価で即決は損。"], "shigoto": ["ミスは早めに言え。小さいうちなら笑い話。", "得意なことから片付けろ。勢いがつく。"], "renai": ["さりげない気遣いが効く。大げさは不要。", "返信は早めに。既読スルーは運を逃す。"], "kenko": ["階段を使え。小さな運動が効く。", "夜更かし注意。明日の自分に謝るな。"]}, {"name": "末ずご", "w": 15, "color": "#2471a3", "hitokoto": ["今は仕込みの時期。末に開ける運。", "すぐ結果が出なくても腐るな。芽は出てる。", "待つことも仕事。焦りが一番の敵。"], "keiba": ["前半は我慢。後半に大きな配当の気配。", "データを貯めろ。今の検証があとで効く。"], "kane": ["今は守りの時期。大きな出費は先送り。", "貯める仕組みを作れ。金額より習慣。"], "shigoto": ["下積みが効く年。誰も見てない所で差がつく。", "勉強に投資しろ。回収は少し先。"], "renai": ["焦ると空回り。ゆっくり距離を縮めろ。", "自分を磨く時期。魅力は後からついてくる。"], "kenko": ["検診を受けろ。早めが一番安い。", "無理なダイエットは禁物。続くやり方で。"]}, {"name": "ズコ", "w": 10, "color": "#7f8c8d", "hitokoto": ["ズコッと転ぶ前に、まず座れ。今日は様子見。", "うまくいかない日もある。それでも明日は来る。", "欲を出すと滑る。足元を見ろ。"], "keiba": ["軸が飛ぶ日。買うなら少額で楽しめ。", "予想を変えると来る。初志貫徹が吉。"], "kane": ["衝動買いに注意。カゴに入れて一晩置け。", "貸し借りは避けろ。お金と友情は別。"], "shigoto": ["確認不足が命取り。送信前にもう1回見ろ。", "抱え込むな。早めに相談が吉。"], "renai": ["言葉が滑る日。送る前に読み直せ。", "過去を掘り返すな。今を見ろ。"], "kenko": ["疲れが溜まってる。休むのも予定に入れろ。", "暴飲暴食注意。胃は正直。"]}, {"name": "大ズコ", "w": 5, "color": "#222222", "hitokoto": ["今日は買わない勇気が一番の馬券。ズコッと転ぶ前に座っておけ。", "転んだら笑え。それが大ズコの正しい使い方。", "何もしないのが一番うまくいく日もある。"], "keiba": ["人気も飛ぶ、穴も来ない。見てるだけが正解の日。", "買えば外れ、買わなければ来る。そういう年回り。少額で笑え。"], "kane": ["財布の紐は二重に結べ。セールに近づくな。", "うまい話は全部ズコ。聞くだけで帰れ。"], "shigoto": ["確認をもう1回。うっかりが一番高い。", "新しいことは始めず、片付けに徹しろ。"], "renai": ["余計な一言に注意。黙るが勝ち。", "勢いで送るな。明日の朝に読み直せ。"], "kenko": ["無理は禁物。早めに寝ろ、それが回復。", "体のサインを見逃すな。休む勇気を。"]}];
@@ -120,12 +133,42 @@ function render(){
   '<button class="share" type="button" onclick="shareResult()">書と一緒にXでポストする</button></div>';
   btn.textContent="もう一度引く";
 }
-btn.addEventListener("click",()=>{
+const ENTRY_API="https://zugo-zukopon2-local-keiba-app.vercel.app/api/omikuji-entry";
+let entryDone=false;
+async function loadEntries(){
+  try{
+    const res=await fetch(ENTRY_API);
+    const data=await res.json();
+    if(!res.ok||!data.entries)return;
+    const rows=data.entries.map((e,i)=>'<div class="erow">'+(i+1)+'. @'+e.xId+'　'+e.result.name+'／'+e.result.gift.horse+'「'+e.result.gift.phrase+'」（'+e.result.gift.race+'）</div>').join("");
+    document.getElementById("entries").innerHTML='<div class="et">エントリー一覧（'+data.count+'人）</div>'+rows;
+  }catch(e){}
+}
+btn.addEventListener("click",async()=>{
   if(drawing)return;
-  drawing=true;btn.disabled=true;btn.textContent="参拝中…";
-  let x=Math.random()*100,chosen=DATA[DATA.length-1];
-  for(const d of DATA){if(x<d.w){chosen=d;break;}x-=d.w;}
-  const result={name:chosen.name,hitokoto:pick(chosen.hitokoto),keiba:pick(chosen.keiba),kane:pick(chosen.kane),shigoto:pick(chosen.shigoto),renai:pick(chosen.renai),kenko:pick(chosen.kenko),num:1+Math.floor(Math.random()*18),color:pick(COLORS),gift:GIFTS.length?pick(GIFTS):null};
+  let result=null;
+  if(!entryDone){
+    const xId=document.getElementById("xid").value.trim();
+    if(!xId){alert("お年玉エントリーにはXのIDを入れてね。");return;}
+    drawing=true;btn.disabled=true;btn.textContent="参拝中…";
+    try{
+      const res=await fetch(ENTRY_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({xId:xId})});
+      const data=await res.json();
+      if(!res.ok||!data.entry)throw new Error(data.error||"エントリーに失敗しました。");
+      result=data.entry.result;
+      entryDone=true;
+      if(data.alreadyEntered)alert("このIDはエントリー済みです。保存されている結果を表示します。");
+    }catch(e){
+      drawing=false;btn.disabled=false;btn.textContent="参拝しておみくじを引く";
+      alert(e.message||"エントリーに失敗しました。少し待ってからもう一度試してね。");
+      return;
+    }
+  }else{
+    drawing=true;btn.disabled=true;btn.textContent="参拝中…";
+    let x=Math.random()*100,chosen=DATA[DATA.length-1];
+    for(const d of DATA){if(x<d.w){chosen=d;break;}x-=d.w;}
+    result={name:chosen.name,hitokoto:pick(chosen.hitokoto),keiba:pick(chosen.keiba),kane:pick(chosen.kane),shigoto:pick(chosen.shigoto),renai:pick(chosen.renai),kenko:pick(chosen.kenko),num:1+Math.floor(Math.random()*18),color:pick(COLORS),gift:GIFTS.length?pick(GIFTS):null};
+  }
   const stickNo=1+Math.floor(Math.random()*50);
   body.innerHTML=scene("二礼、二拍手、一礼。");
   setTimeout(()=>{document.getElementById("msg").textContent="御神籤の筒を振る…";document.getElementById("cyl").classList.add("shaking");},900);
@@ -137,10 +180,10 @@ btn.addEventListener("click",()=>{
   setTimeout(()=>{
     drawing=false;btn.disabled=false;
     state={count:(state.count||0)+1,result:result};
-    render();
+    render();loadEntries();
   },3700);
 });
-render();
+render();loadEntries();
 </script>
 
 <footer>ずご神社 御神籤<br><a href="https://x.com/zugo25" target="_blank" rel="noopener">@zugo25</a></footer>
